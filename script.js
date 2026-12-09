@@ -98,10 +98,12 @@ function parseAndRender() {
     const maxRange = Math.max(xRange, yRange);
     const scaleFactor = parseFloat(zScaleInput.value) || 0.5;
 
+    const ink = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#1d1726';
+    const grid = 'rgba(29,23,38,0.25)';
     const layout = {
         title: {
             text: `Bed Mesh Topology (Variance: ${(maxZ - minZ).toFixed(3)}mm)`,
-            font: { color: '#cdd6f4' }
+            font: { color: ink, family: 'Space Grotesk, system-ui, sans-serif' }
         },
         paper_bgcolor: 'rgba(0,0,0,0)',
         plot_bgcolor: 'rgba(0,0,0,0)',
@@ -114,9 +116,9 @@ function parseAndRender() {
                 y: yRange / maxRange, 
                 z: scaleFactor 
             },
-            xaxis: { title: 'X Axis', color: '#cdd6f4', gridcolor: '#45475a' },
-            yaxis: { title: 'Y Axis', color: '#cdd6f4', gridcolor: '#45475a' },
-            zaxis: { title: 'Z Axis', color: '#cdd6f4', gridcolor: '#45475a' },
+            xaxis: { title: 'X Axis', color: ink, gridcolor: grid },
+            yaxis: { title: 'Y Axis', color: ink, gridcolor: grid },
+            zaxis: { title: 'Z Axis', color: ink, gridcolor: grid },
             camera: {
                 eye: { x: -1.25, y: -1.25, z: 0.75 }
             }
